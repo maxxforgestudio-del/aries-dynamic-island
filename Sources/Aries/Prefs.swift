@@ -44,8 +44,7 @@ enum Prefs {
     static let lyricsOffset = "lyricsOffset"            // seconds, + = earlier
     static let lyricsStyle = "lyricsStyle"              // lyrics | vinyl | karaoke
     static let animatedArt = "animatedArt"
-    static let desktopWidgets = "desktopWidgets"
-    static let widgetsAvoidIcons = "widgetsAvoidIcons"
+    static let desktopWidgets = "desktopWidgets"   // retired: widgets are Lock Screen only
     static let lockScreenWidgets = "lockScreenWidgets"
     static let focusToasts = "focusToasts"
     static let capsLockToast = "capsLockToast"
@@ -127,7 +126,6 @@ enum Prefs {
             lyricsStyle: "lyrics",
             animatedArt: true,
             desktopWidgets: false,
-            widgetsAvoidIcons: true,
             lockScreenWidgets: true,
             focusToasts: true,
             capsLockToast: true,

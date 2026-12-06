@@ -22,7 +22,7 @@ private let paneBlurbs: [String: String] = [
     "general": "Start-up, menu bar and the basics.",
     "island": "Shape, glass and glow — make the notch yours.",
     "widgets": "What lives inside the island.",
-    "desktop": "Widgets on your desktop and Lock Screen.",
+    "desktop": "Now Playing and widgets while your Mac is locked.",
     "music": "How your music shows up in the notch.",
     "spotify": "Connect Spotify, Apple Music and the web.",
     "lyrics": "Karaoke, vinyl and word-by-word sync.",
@@ -40,7 +40,7 @@ private let panes: [Pane] = [
     .init(id: "general", title: "General", icon: "gearshape.fill", color: .gray, keywords: "login startup menu bar haptics quit"),
     .init(id: "island", title: "Island", icon: "capsule.fill", color: Color(white: 0.2), keywords: "glass aquatic classic hover look glow notes visualizer style"),
     .init(id: "widgets", title: "Widgets", icon: "square.grid.2x2.fill", color: .blue, keywords: "home weather calendar notes shelf timer mirror clipboard ram buddy"),
-    .init(id: "desktop", title: "Desktop & Lock Screen", icon: "rectangle.3.group.fill", color: .orange, keywords: "widgets desktop lock screen now playing clock weather battery to-dos"),
+    .init(id: "desktop", title: "Lock Screen", icon: "lock.rectangle.fill", color: .orange, keywords: "widgets lock screen locked now playing weather calendar battery"),
     .init(id: "music", title: "Music", icon: "music.note", color: .pink, keywords: "player lyrics announce lock screen"),
     .init(id: "spotify", title: "Music Connections", icon: "music.note.house.fill", color: Color(red: 0.11, green: 0.73, blue: 0.33), keywords: "connect spotify apple music youtube soundcloud tidal deezer amazon pandora account phone premium web"),
     .init(id: "lyrics", title: "Lyrics", icon: "quote.bubble.fill", color: .purple, keywords: "full screen karaoke vinyl sing timing sync offset behind ahead animated artwork size"),
@@ -929,36 +929,10 @@ private struct PermissionsPane: View {
 }
 
 private struct DesktopWidgetsPane: View {
-    @AppStorage(Prefs.desktopWidgets) private var desktop = false
     @AppStorage(Prefs.lockScreenWidgets) private var lock = true
-    @AppStorage(Prefs.widgetsAvoidIcons) private var avoidIcons = true
-    @ViewState private var tick = 0
 
     var body: some View {
-        let model = AppDelegate.shared.model!
         Form {
-            Section {
-                Toggle(isOn: $desktop) { Label("Show widgets on the desktop", systemImage: "rectangle.3.group") }
-                    .onChange(of: desktop) { _, _ in DesktopWidgets.shared.refresh(model: model) }
-                if desktop {
-                    ForEach(AriesWidget.allCases) { w in
-                        Toggle(isOn: Binding(get: { _ = tick; return w.isOn }, set: { v in
-                            UserDefaults.standard.set(v, forKey: w.prefKey); tick += 1
-                            DesktopWidgets.shared.refresh(model: model)
-                        })) { Label(w.title, systemImage: w.icon) }
-                    }
-                    Toggle(isOn: $avoidIcons) {
-                        Label("Keep widgets clear of desktop icons", systemImage: "square.grid.3x3.topleft.filled")
-                    }
-                    .onChange(of: avoidIcons) { _, on in if on { DesktopWidgets.shared.arrangeInFreeSpace() } }
-                    Button("Tidy Up Widgets") { DesktopWidgets.shared.resetPositions(model: model) }
-                }
-            } header: {
-                Text("Desktop")
-            } footer: {
-                Text("Widgets sit on your wallpaper, below your windows. Drag one to move it. Aries moves them out of the way of your files and folders, and of macOS's own widgets (this uses the Accessibility permission).")
-                    .font(.caption).foregroundStyle(.secondary)
-            }
             Section {
                 Toggle(isOn: $lock) { Label("Now Playing & widgets on the Lock Screen (beta)", systemImage: "lock.fill") }
                 if !LockScreenWidgets.shared.isSupported {
@@ -970,7 +944,7 @@ private struct DesktopWidgetsPane: View {
             } header: {
                 Text("Lock Screen")
             } footer: {
-                Text("While your Mac is locked, see what's playing (with play, pause and skip), the weather, your next event and battery, like iPhone.")
+                Text("While your Mac is locked, see what's playing (with play, pause and skip), the weather, your next event and battery, like iPhone. Aries never puts widgets on your desktop.")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }

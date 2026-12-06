@@ -33,7 +33,6 @@ A Dynamic Island for macOS, built around Spotify, with synced Apple Music–styl
 | 🌊 **Aquatic & Crystal glass** | A see-through glass island, like Apple's Liquid Glass. |
 | 🖼️ **Living album art** | Artwork that gently moves while you listen, over a flowing background made from its colours. |
 | 🔒 **Lock Screen widgets** | Control what's playing and see weather, your next event and battery while your Mac is locked. |
-| 🧩 **Desktop widgets** | Now Playing, Clock, Weather, Up Next, Battery and To-Dos on your wallpaper. |
 | 🌙 **Focus modes** | The island lights up when Do Not Disturb, Work, Sleep or any Focus turns on, just like iPhone. |
 | 🧰 **New Tools tab** | Calculator & unit converter, Keep Awake, Color Picker, Screenshot, Dark Mode switch and a Coin Flip. |
 | 📞 **FaceTime & instant calls** | Rings the instant a call comes in and knows FaceTime Audio, FaceTime Video and iPhone calls. |
@@ -43,7 +42,7 @@ A Dynamic Island for macOS, built around Spotify, with synced Apple Music–styl
 | 🔄 **Automatic updates** | Aries keeps itself up to date and shows you what's new after every update. |
 
 <p align="center">
-<img src="docs/screenshots/widgets.png" width="260" alt="Desktop and Lock Screen widgets">
+<img src="docs/screenshots/widgets.png" width="260" alt="Lock Screen widgets">
 <img src="docs/screenshots/tools.png" width="560" alt="The Tools tab">
 </p>
 

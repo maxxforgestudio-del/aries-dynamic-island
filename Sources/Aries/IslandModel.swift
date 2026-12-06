@@ -223,7 +223,8 @@ final class IslandModel: ObservableObject {
             self.show(t, for: secs)
         }
         extras.start()
-        DesktopWidgets.shared.refresh(model: self)
+        // Widgets live only on the Lock Screen now, never on the desktop.
+        UserDefaults.standard.set(false, forKey: Prefs.desktopWidgets)
         LockScreenWidgets.shared.start(model: self)
         DistributedNotificationCenter.default().addObserver(
             forName: Notification.Name("com.apple.screenIsUnlocked"), object: nil, queue: .main

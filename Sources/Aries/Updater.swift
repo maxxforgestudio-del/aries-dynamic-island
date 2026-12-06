@@ -214,7 +214,7 @@ struct WhatsNewView: View {
         ("waveform.badge.magnifyingglass", .green, "Lyrics that stay in sync", "Smarter timing keeps words right on the beat, and you can nudge any song with − / +."),
         ("sparkles.rectangle.stack.fill", .orange, "Living album art", "Artwork that gently moves while you listen, over a flowing background."),
         ("lock.fill", .indigo, "Lock Screen widgets", "See and control what's playing, plus weather, your next event and battery, while your Mac is locked."),
-        ("rectangle.3.group.fill", .blue, "Desktop widgets", "Now Playing, Clock, Weather, Up Next, Battery and To-Dos, right on your wallpaper."),
+        ("lock.rectangle.fill", .blue, "Lock Screen widgets", "Now Playing, weather, your next event and battery while your Mac is locked."),
         ("moon.fill", .indigo, "Focus modes", "The island shows when Do Not Disturb, Work, Sleep or any Focus turns on, just like iPhone."),
         ("square.grid.2x2.fill", .yellow, "New Tools tab", "Calculator and converter, Keep Awake, Color Picker, Screenshot, Dark Mode and a Coin Flip."),
         ("video.fill", .mint, "FaceTime & instant calls", "Rings the moment a call comes in, and knows FaceTime Audio, FaceTime Video and iPhone calls."),
