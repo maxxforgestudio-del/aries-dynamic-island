@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-16",
+  "updated": "2026-12-06",
   "schedule": "New patch notes are posted every 1–2 weeks.",
   "supportURL": "https://www.maxxforgestudio.com/help?app=aries",
   "knownIssues": [
@@ -8,6 +8,29 @@
     "Connecting a Spotify account still needs a free Spotify developer app (Settings › Music Connections walks you through it)."
   ],
   "entries": [
+    {
+      "version": "2.0.2",
+      "date": "2026-12-06",
+      "title": "Tidy desktop",
+      "items": [
+        {
+          "type": "fixed",
+          "text": "Desktop widgets no longer cover your files, folders and apps on the desktop."
+        },
+        {
+          "type": "improved",
+          "text": "Widgets find empty space on their own, beside your desktop icons and macOS's own widgets, and slide out of the way when a new file lands under them."
+        },
+        {
+          "type": "new",
+          "text": "\"Keep widgets clear of desktop icons\" and \"Tidy Up Widgets\" in Settings › Desktop & Lock Screen."
+        },
+        {
+          "type": "new",
+          "text": "Share Aries with Friends, from the menu bar and Settings › About."
+        }
+      ]
+    },
     {
       "version": "2.0.1",
       "date": "2026-11-16",
@@ -99,6 +122,6 @@
       ]
     }
   ],
-  "minimumVersion": "2.0.1",
+  "minimumVersion": "2.0.2",
   "unsupportedMessage": "This version of Aries is no longer supported. Only the newest version gets bug fixes and security updates. Click Update Now — it takes a few seconds and keeps all your settings."
 }
