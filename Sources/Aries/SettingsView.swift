@@ -931,6 +931,7 @@ private struct PermissionsPane: View {
 private struct DesktopWidgetsPane: View {
     @AppStorage(Prefs.desktopWidgets) private var desktop = false
     @AppStorage(Prefs.lockScreenWidgets) private var lock = true
+    @AppStorage(Prefs.widgetsAvoidIcons) private var avoidIcons = true
     @ViewState private var tick = 0
 
     var body: some View {
@@ -946,12 +947,16 @@ private struct DesktopWidgetsPane: View {
                             DesktopWidgets.shared.refresh(model: model)
                         })) { Label(w.title, systemImage: w.icon) }
                     }
-                    Button("Reset Widget Positions") { DesktopWidgets.shared.resetPositions(model: model) }
+                    Toggle(isOn: $avoidIcons) {
+                        Label("Keep widgets clear of desktop icons", systemImage: "square.grid.3x3.topleft.filled")
+                    }
+                    .onChange(of: avoidIcons) { _, on in if on { DesktopWidgets.shared.arrangeInFreeSpace() } }
+                    Button("Tidy Up Widgets") { DesktopWidgets.shared.resetPositions(model: model) }
                 }
             } header: {
                 Text("Desktop")
             } footer: {
-                Text("Widgets sit on your wallpaper, below your windows. Drag one to move it.")
+                Text("Widgets sit on your wallpaper, below your windows. Drag one to move it. Aries moves them out of the way of your files and folders, and of macOS's own widgets (this uses the Accessibility permission).")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section {
