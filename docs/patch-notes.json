@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-06.2",
   "schedule": "New patch notes are posted every 1–2 weeks.",
   "supportURL": "https://www.maxxforgestudio.com/help?app=aries",
   "knownIssues": [
@@ -8,6 +8,21 @@
     "Connecting a Spotify account still needs a free Spotify developer app (Settings › Music Connections walks you through it)."
   ],
   "entries": [
+    {
+      "version": "2.0.3",
+      "date": "2026-12-06",
+      "title": "Lock Screen only",
+      "items": [
+        {
+          "type": "improved",
+          "text": "Widgets now live only on your Lock Screen. Aries no longer puts widgets on your desktop, so your files and icons are never covered."
+        },
+        {
+          "type": "improved",
+          "text": "Settings › Desktop & Lock Screen is now simply Settings › Lock Screen."
+        }
+      ]
+    },
     {
       "version": "2.0.2",
       "date": "2026-12-06",
@@ -122,6 +137,6 @@
       ]
     }
   ],
-  "minimumVersion": "2.0.2",
+  "minimumVersion": "2.0.3",
   "unsupportedMessage": "This version of Aries is no longer supported. Only the newest version gets bug fixes and security updates. Click Update Now — it takes a few seconds and keeps all your settings."
 }
