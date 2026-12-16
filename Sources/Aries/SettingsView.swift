@@ -59,6 +59,8 @@ struct SettingsView: View {
     @ObservedObject var spotify: SpotifyWeb
     @ObservedObject private var patchNotes = PatchNotes.shared
     @AppStorage("settingsPane") private var pane = "general"
+    @AppStorage(Prefs.artistBackground) private var artistBackground = true
+    private var photo: NSImage? { artistBackground && !A11y.reduceTransparency ? music.backgroundPhoto : nil }
     @ViewState private var search = ""
     @Namespace private var ns
 
@@ -73,7 +75,10 @@ struct SettingsView: View {
         HStack(spacing: 0) {
             sidebar
                 .frame(width: 250)
-                .background(GlassBackdrop(material: .sidebar))
+                .background {
+                    if photo == nil { GlassBackdrop(material: .sidebar) }
+                    else { Color(nsColor: .windowBackgroundColor).opacity(0.28) }
+                }
             VStack(alignment: .leading, spacing: 0) {
                 if patchNotes.isUnsupported {
                     UnsupportedBanner()
@@ -118,12 +123,19 @@ struct SettingsView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .background(
                 ZStack {
-                    Color(nsColor: .windowBackgroundColor).opacity(0.9)
-                    SettingsAurora(color: current.accent)
+                    if photo == nil { Color(nsColor: .windowBackgroundColor).opacity(0.9) }
+                    SettingsAurora(color: current.accent).opacity(photo == nil ? 1 : 0.45)
                 }
                 .ignoresSafeArea()
             )
         }
+        .background {
+            if let photo {
+                SettingsPhoto(image: photo, focus: music.backgroundFocus)
+                    .id(ObjectIdentifier(photo)).transition(.opacity)
+            }
+        }
+        .animation(.easeInOut(duration: 0.6), value: photo.map(ObjectIdentifier.init))
         .animation(A11y.reduceMotion ? nil : .spring(response: 0.45, dampingFraction: 0.86), value: pane)
         .frame(minWidth: 820, minHeight: 600)
         .ignoresSafeArea()
@@ -292,8 +304,8 @@ private struct IslandPane: View {
                 Toggle("Tint with album colors", isOn: $artworkAccent)
                 Toggle(isOn: $artistBackground) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Artist photo behind the music player")
-                        Text("Needs your Spotify account. Without it, or if there's no photo, the album cover is used.")
+                        Text("Artist photo background")
+                        Text("Behind the open island and Settings while a song is on. Needs your Spotify account; without it, or if there's no photo, the album cover is used.")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }
@@ -991,6 +1003,29 @@ private struct SettleIn: ViewModifier {
             .offset(y: 18 * (1 - progress))
             .scaleEffect(0.985 + 0.015 * progress, anchor: .top)
             .blur(radius: 6 * (1 - progress))
+    }
+}
+
+/// The artist's photo behind the whole Settings window, softened so every setting stays readable.
+private struct SettingsPhoto: View {
+    let image: NSImage
+    let focus: CGFloat
+    var body: some View {
+        GeometryReader { g in
+            let ratio = image.size.width > 0 ? image.size.height / image.size.width : 1
+            let w = max(g.size.width, g.size.height / max(ratio, 0.01)) * 1.06, h = w * ratio
+            let top = min(0, max(g.size.height - h, g.size.height * 0.45 - h * focus))
+            Image(nsImage: image).resizable().interpolation(.high)
+                .frame(width: w, height: h)
+                .blur(radius: 5)
+                .offset(x: (g.size.width - w) / 2, y: top)
+                .frame(width: g.size.width, height: g.size.height, alignment: .topLeading)
+                .clipped()
+            Color(nsColor: .windowBackgroundColor).opacity(A11y.highContrast ? 0.9 : 0.79)
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 

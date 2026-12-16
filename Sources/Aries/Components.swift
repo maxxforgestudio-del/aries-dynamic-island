@@ -340,6 +340,7 @@ struct IslandSurface: View {
     /// Shown behind the music player: the artist's photo, or the album cover.
     var photo: NSImage? = nil
     var photoFocus: CGFloat = 0.4
+    var photoDim: Double = 0.52
     @AppStorage(Prefs.islandStyle) private var style = "aquatic"
 
     var body: some View {
@@ -366,7 +367,7 @@ struct IslandSurface: View {
                     Color.black
                 }
                 if let photo {
-                    PhotoBackdrop(image: photo, focus: photoFocus, size: g.size, solidUntil: solidUntil, fadeTo: fadeTo)
+                    PhotoBackdrop(image: photo, focus: photoFocus, dim: photoDim, size: g.size, solidUntil: solidUntil, fadeTo: fadeTo)
                         .id(ObjectIdentifier(photo))
                         .transition(.opacity)
                 }
@@ -392,6 +393,7 @@ struct IslandSurface: View {
 private struct PhotoBackdrop: View {
     let image: NSImage
     let focus: CGFloat
+    let dim: Double
     let size: CGSize
     let solidUntil: CGFloat
     let fadeTo: CGFloat
@@ -408,7 +410,7 @@ private struct PhotoBackdrop: View {
                 .offset(y: top + (h - size.height) / 2)
                 .frame(width: size.width, height: size.height)
                 .clipped()
-            Color.black.opacity(A11y.highContrast ? 0.74 : 0.52)
+            Color.black.opacity(A11y.highContrast ? max(0.78, dim) : dim)
             LinearGradient(colors: [.black.opacity(0.45), .clear], startPoint: .leading, endPoint: .trailing)
             LinearGradient(colors: [.clear, .black.opacity(0.45)], startPoint: .center, endPoint: .bottom)
             LinearGradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: solidUntil),

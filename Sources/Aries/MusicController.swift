@@ -532,6 +532,9 @@ final class MusicController: ObservableObject {
     /// Where to centre the photo / cover when it's cropped to the island's wide shape.
     private(set) var artistPhotoFocus: CGFloat = 0.4
     private(set) var artworkFocus: CGFloat = 0.4
+    /// The picture behind the island and Settings while a song is on.
+    var backgroundPhoto: NSImage? { track == nil ? nil : (artistPhoto ?? artwork) }
+    var backgroundFocus: CGFloat { artistPhoto != nil ? artistPhotoFocus : artworkFocus }
     private var photoCache: (artist: String, image: NSImage, focus: CGFloat)?
 
     private func loadArtistPhoto(for t: Track) {

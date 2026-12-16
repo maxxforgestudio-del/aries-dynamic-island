@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-15.2",
   "schedule": "New patch notes are posted every 1–2 weeks.",
   "supportURL": "https://www.maxxforgestudio.com/help?app=aries",
   "knownIssues": [
@@ -8,6 +8,21 @@
     "Connecting a Spotify account still needs a free Spotify developer app (Settings › Music Connections walks you through it)."
   ],
   "entries": [
+    {
+      "version": "2.1.1",
+      "date": "2026-12-15",
+      "title": "Backgrounds everywhere",
+      "items": [
+        {
+          "type": "improved",
+          "text": "The artist photo background now fills the whole open island, on every tab, not just the music player."
+        },
+        {
+          "type": "new",
+          "text": "Settings gets the artist photo behind it too while a song is on."
+        }
+      ]
+    },
     {
       "version": "2.1.0",
       "date": "2026-12-15",
@@ -160,6 +175,6 @@
       ]
     }
   ],
-  "minimumVersion": "2.1.0",
+  "minimumVersion": "2.1.1",
   "unsupportedMessage": "This version of Aries is no longer supported. Only the newest version gets bug fixes and security updates. Click Update Now — it takes a few seconds and keeps all your settings."
 }

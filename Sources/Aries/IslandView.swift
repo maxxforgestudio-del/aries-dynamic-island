@@ -56,9 +56,10 @@ struct IslandView: View {
 
         ZStack(alignment: .top) {
             IslandSurface(shape: shape, expanded: model.isExpanded, notchHeight: model.notchSize.height, accent: music.accent,
-                          photo: artistBackground && model.isExpanded && model.tab == .music && music.track != nil
-                              ? (music.artistPhoto ?? music.artwork) : nil,
-                          photoFocus: music.artistPhoto != nil ? music.artistPhotoFocus : music.artworkFocus)
+                          photo: artistBackground && model.isExpanded ? music.backgroundPhoto : nil,
+                          photoFocus: music.backgroundFocus,
+                          // Tabs full of text get a darker picture than the player.
+                          photoDim: model.tab == .music ? 0.52 : 0.66)
             content
                 .padding(.horizontal, model.ear)
                 .frame(width: size.width / k, height: size.height / k, alignment: .top)

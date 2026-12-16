@@ -207,7 +207,7 @@ struct WhatsNewView: View {
     @ViewState private var shown = false
 
     static let items: [(String, Color, String, String)] = [
-        ("person.crop.square.fill", .pink, "Artist backgrounds", "The music player now shows the artist's photo behind your song, or the album cover when there isn't one."),
+        ("person.crop.square.fill", .pink, "Artist backgrounds", "The artist's photo fills the whole island and Settings while a song is on, or the album cover when there isn't one."),
         ("chevron.left.forwardslash.chevron.right", .cyan, "Aries Code in the island", "See your lesson, focus time, downloads and finished builds. Only after you press Allow."),
         ("drop.fill", .cyan, "Aquatic & Crystal glass", "A see-through glass island, popups and Settings, like Apple's Liquid Glass."),
         ("opticaldisc.fill", .pink, "Lyrics, reimagined", "Three full-screen styles: Apple Music–style Lyrics, a spinning Vinyl record, and Karaoke."),

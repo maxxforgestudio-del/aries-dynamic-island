@@ -26,7 +26,7 @@ A Dynamic Island for macOS, built around Spotify, with synced Apple Music–styl
 
 | | |
 |---|---|
-| 🖼️ **Artist backgrounds** | The music player shows the artist's photo behind your song, centered on their face, or the album cover when there isn't one. |
+| 🖼️ **Artist backgrounds** | The artist's photo fills the whole open island and Settings while a song is on, centered on their face, or the album cover when there isn't one. |
 | 💻 **Aries Code in the island** | Your lesson, focus time, downloads and finished builds show up in the notch, only after you press Allow. |
 
 ## ✨ What's new in 2.0 “Aquatic”, the biggest Aries update yet
