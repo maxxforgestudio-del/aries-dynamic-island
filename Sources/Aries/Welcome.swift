@@ -282,7 +282,7 @@ private struct FeaturesPage: View {
 
     var body: some View {
         VStack(spacing: 30) {
-            PageTitle(title: "Meet your island", subtitle: "Hover the notch any time. Everything lives right there.")
+            PageTitle(title: "Meet your island", subtitle: "Click the notch any time. Everything lives right there.")
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: 4), spacing: 14) {
                 ForEach(Array(items.enumerated()), id: \.offset) { i, item in
                     VStack(alignment: .leading, spacing: 8) {

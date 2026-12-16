@@ -11,8 +11,12 @@
     {
       "version": "2.1.1",
       "date": "2026-12-15",
-      "title": "Backgrounds everywhere",
+      "title": "Click to open & backgrounds everywhere",
       "items": [
+        {
+          "type": "new",
+          "text": "Click to open: the island now opens when you click it, so it never pops open by accident. Prefer hovering? Turn off Click to open in Settings › Island."
+        },
         {
           "type": "improved",
           "text": "The artist photo background now fills the whole open island, on every tab, not just the music player."

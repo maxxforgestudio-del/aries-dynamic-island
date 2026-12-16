@@ -27,6 +27,7 @@ A Dynamic Island for macOS, built around Spotify, with synced Apple Music–styl
 | | |
 |---|---|
 | 🖼️ **Artist backgrounds** | The artist's photo fills the whole open island and Settings while a song is on, centered on their face, or the album cover when there isn't one. |
+| 🖱️ **Click to open** | The island opens when you click it, so it never pops open by accident. Prefer hovering? Turn it off in Settings › Island. |
 | 💻 **Aries Code in the island** | Your lesson, focus time, downloads and finished builds show up in the notch, only after you press Allow. |
 
 ## ✨ What's new in 2.0 “Aquatic”, the biggest Aries update yet
@@ -59,7 +60,7 @@ A Dynamic Island for macOS, built around Spotify, with synced Apple Music–styl
 
 ### 🎵 Music — designed around Spotify
 - **Live in the notch:** album art on one side, a live visualizer on the other, and soft music notes that drift out while a song plays.
-- **Hover to expand:** full player with scrubbing, shuffle, repeat, volume, and the current lyric line as it's sung.
+- **Click to open** (or hover, if you turn off Click to open in Settings › Island): full player with scrubbing, shuffle, repeat, volume, and the current lyric line as it's sung.
 - **Your iPhone too:** see and control what's playing on your phone, speaker or any Spotify Connect device.
 - **Like songs** ❤️ straight to Liked Songs (or Favorites in Apple Music) with ⌥⌘K.
 - **Up Next & Recently Played** from Spotify, and tap any song to play it.

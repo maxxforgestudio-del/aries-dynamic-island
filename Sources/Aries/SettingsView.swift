@@ -38,7 +38,7 @@ private let paneBlurbs: [String: String] = [
 
 private let panes: [Pane] = [
     .init(id: "general", title: "General", icon: "gearshape.fill", color: .gray, keywords: "login startup menu bar haptics quit"),
-    .init(id: "island", title: "Island", icon: "capsule.fill", color: Color(white: 0.2), keywords: "glass aquatic classic hover look glow notes visualizer style"),
+    .init(id: "island", title: "Island", icon: "capsule.fill", color: Color(white: 0.2), keywords: "click open hover glass aquatic classic look glow notes visualizer style"),
     .init(id: "widgets", title: "Widgets", icon: "square.grid.2x2.fill", color: .blue, keywords: "home weather calendar notes shelf timer mirror clipboard ram buddy"),
     .init(id: "desktop", title: "Lock Screen", icon: "lock.rectangle.fill", color: .orange, keywords: "widgets lock screen locked now playing weather calendar battery"),
     .init(id: "music", title: "Music", icon: "music.note", color: .pink, keywords: "player lyrics announce lock screen"),
@@ -263,7 +263,7 @@ private struct AppHeader: View {
 }
 
 private struct IslandPane: View {
-    @AppStorage(Prefs.expandOnHover) private var expandOnHover = true
+    @AppStorage(Prefs.expandOnHover) private var expandOnHover = false
     @AppStorage(Prefs.hoverDelay) private var hoverDelay = 0.12
     @AppStorage(Prefs.hoverBounce) private var hoverBounce = true
     @AppStorage(Prefs.musicGlow) private var musicGlow = true
@@ -277,7 +277,14 @@ private struct IslandPane: View {
     var body: some View {
         Form {
             Section("Opening") {
-                Toggle("Expand when hovering", isOn: $expandOnHover)
+                Toggle(isOn: Binding(get: { !expandOnHover }, set: { expandOnHover = !$0 })) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Click to open")
+                        Text(expandOnHover ? "Off: the island opens when you point at it."
+                                           : "Click the island to open it. Turn this off to open it by pointing at it.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
                 if expandOnHover {
                     LabeledContent("Hover delay") {
                         Slider(value: $hoverDelay, in: 0...0.6) { EmptyView() }
@@ -285,8 +292,6 @@ private struct IslandPane: View {
                             maximumValueLabel: { Text("Relaxed").font(.caption) }
                             .frame(width: 240)
                     }
-                } else {
-                    Text("Click the island to open it.").font(.caption).foregroundStyle(.secondary)
                 }
                 Toggle("Bouncy hover", isOn: $hoverBounce)
             }

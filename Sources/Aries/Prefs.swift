@@ -87,7 +87,7 @@ enum Prefs {
 
     static func register() {
         UserDefaults.standard.register(defaults: [
-            expandOnHover: true,
+            expandOnHover: false,          // click to open; hovering is optional
             hoverDelay: 0.12,
             haptics: true,
             showMenuBarIcon: true,

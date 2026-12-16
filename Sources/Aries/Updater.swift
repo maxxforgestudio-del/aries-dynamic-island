@@ -207,6 +207,7 @@ struct WhatsNewView: View {
     @ViewState private var shown = false
 
     static let items: [(String, Color, String, String)] = [
+        ("cursorarrow.click.2", .blue, "Click to open", "The island now opens when you click it. Prefer hovering? Turn off Click to open in Settings, Island."),
         ("person.crop.square.fill", .pink, "Artist backgrounds", "The artist's photo fills the whole island and Settings while a song is on, or the album cover when there isn't one."),
         ("chevron.left.forwardslash.chevron.right", .cyan, "Aries Code in the island", "See your lesson, focus time, downloads and finished builds. Only after you press Allow."),
         ("drop.fill", .cyan, "Aquatic & Crystal glass", "A see-through glass island, popups and Settings, like Apple's Liquid Glass."),
