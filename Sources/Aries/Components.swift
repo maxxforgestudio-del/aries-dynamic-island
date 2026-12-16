@@ -337,6 +337,9 @@ struct IslandSurface: View {
     var expanded: Bool
     var notchHeight: CGFloat
     var accent: Color
+    /// Shown behind the music player: the artist's photo, or the album cover.
+    var photo: NSImage? = nil
+    var photoFocus: CGFloat = 0.4
     @AppStorage(Prefs.islandStyle) private var style = "aquatic"
 
     var body: some View {
@@ -362,7 +365,13 @@ struct IslandSurface: View {
                 } else {
                     Color.black
                 }
+                if let photo {
+                    PhotoBackdrop(image: photo, focus: photoFocus, size: g.size, solidUntil: solidUntil, fadeTo: fadeTo)
+                        .id(ObjectIdentifier(photo))
+                        .transition(.opacity)
+                }
             }
+            .animation(.easeInOut(duration: 0.5), value: photo.map(ObjectIdentifier.init))
             .clipShape(shape)
             .overlay {
                 if glass {
@@ -375,6 +384,39 @@ struct IslandSurface: View {
             }
             .animation(.easeInOut(duration: 0.35), value: glass)
         }
+    }
+}
+
+/// A photo filling the open island, darkened so the song text and buttons stay readable,
+/// and solid black at the top where it meets the notch.
+private struct PhotoBackdrop: View {
+    let image: NSImage
+    let focus: CGFloat
+    let size: CGSize
+    let solidUntil: CGFloat
+    let fadeTo: CGFloat
+
+    var body: some View {
+        // Fill the width, then slide the picture so its focus (a face) sits in the area below the notch.
+        let ratio = image.size.width > 0 ? image.size.height / image.size.width : 1
+        let w = max(size.width, size.height / max(ratio, 0.01)), h = w * ratio
+        let visibleMid = size.height * (1 + solidUntil) / 2
+        let top = min(0, max(size.height - h, visibleMid - h * focus))
+        ZStack {
+            Image(nsImage: image).resizable().interpolation(.high)
+                .frame(width: w, height: h)
+                .offset(y: top + (h - size.height) / 2)
+                .frame(width: size.width, height: size.height)
+                .clipped()
+            Color.black.opacity(A11y.highContrast ? 0.74 : 0.52)
+            LinearGradient(colors: [.black.opacity(0.45), .clear], startPoint: .leading, endPoint: .trailing)
+            LinearGradient(colors: [.clear, .black.opacity(0.45)], startPoint: .center, endPoint: .bottom)
+            LinearGradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: solidUntil),
+                                   .init(color: .black.opacity(0), location: fadeTo)],
+                           startPoint: .top, endPoint: .bottom)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 

@@ -259,6 +259,7 @@ private struct IslandPane: View {
     @AppStorage(Prefs.notesIntensity) private var notesIntensity = 0.35
     @AppStorage(Prefs.showVisualizer) private var showVisualizer = true
     @AppStorage(Prefs.artworkAccent) private var artworkAccent = true
+    @AppStorage(Prefs.artistBackground) private var artistBackground = true
     @AppStorage(Prefs.islandStyle) private var islandStyle = "aquatic"
 
     var body: some View {
@@ -289,6 +290,14 @@ private struct IslandPane: View {
                      : "Classic: solid black, like iPhone.")
                     .font(.caption).foregroundStyle(.secondary)
                 Toggle("Tint with album colors", isOn: $artworkAccent)
+                Toggle(isOn: $artistBackground) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Artist photo behind the music player")
+                        Text("Needs your Spotify account. Without it, or if there's no photo, the album cover is used.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                .onChange(of: artistBackground) { _, on in if on { AppDelegate.shared.model.music.refreshArtistPhoto() } }
                 Toggle("Live visualizer", isOn: $showVisualizer)
                 Toggle("Soft glow while playing", isOn: $musicGlow)
                 Toggle("Music notes effect", isOn: $showNotes)

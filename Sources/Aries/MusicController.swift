@@ -184,7 +184,7 @@ final class MusicController: ObservableObject {
     private func apply(_ s: Snapshot?) {
         guard let s else {
             if track != nil {
-                track = nil; isPlaying = false; artwork = nil; backdrop = nil
+                track = nil; isPlaying = false; artwork = nil; backdrop = nil; artistPhoto = nil
                 lyrics = nil; lyricsState = .idle; clock.lineIndex = nil
                 NowPlayingBridge.shared.update(self)
             }
@@ -230,6 +230,7 @@ final class MusicController: ObservableObject {
         let id = s.track.id
         artwork = nil
         backdrop = nil
+        loadArtistPhoto(for: s.track)
         Task {
             var img: NSImage?
             if let url = s.track.artworkURL { img = await ArtworkLoader.load(url: url) }
@@ -244,8 +245,10 @@ final class MusicController: ObservableObject {
             let accent = finalImage?.accentColor()
             let backdrop = finalImage?.blurredBackdrop()
             let palette = finalImage?.palette() ?? []
+            let focus = finalImage?.focusY() ?? 0.4
             await MainActor.run {
                 guard self.track?.id == id else { return }
+                self.artworkFocus = focus
                 self.artwork = finalImage
                 self.palette = palette
                 NowPlayingBridge.shared.update(self)
@@ -523,6 +526,32 @@ final class MusicController: ObservableObject {
         if let ids { await MainActor.run { self.resolved = (t.id, ids) } }
         return ids
     }
+
+    /// The artist's photo for the song that's on (needs a Spotify account; nil = use the cover).
+    @Published private(set) var artistPhoto: NSImage?
+    /// Where to centre the photo / cover when it's cropped to the island's wide shape.
+    private(set) var artistPhotoFocus: CGFloat = 0.4
+    private(set) var artworkFocus: CGFloat = 0.4
+    private var photoCache: (artist: String, image: NSImage, focus: CGFloat)?
+
+    private func loadArtistPhoto(for t: Track) {
+        if let c = photoCache, c.artist == t.artist { artistPhotoFocus = c.focus; artistPhoto = c.image; return }
+        artistPhoto = nil
+        guard Prefs.bool(Prefs.artistBackground), SpotifyWeb.shared.isConnected, !demoMode else { return }
+        Task {
+            guard let ids = await resolveCurrent(), let url = await SpotifyWeb.shared.artistPhotoURL(ids.artist),
+                  let img = await ArtworkLoader.load(url: url), !img.isNearlyFlat else { return }
+            let focus = img.focusY()
+            await MainActor.run {
+                guard self.track?.id == t.id else { return }   // the song changed meanwhile
+                self.photoCache = (t.artist, img, focus)
+                self.artistPhotoFocus = focus
+                self.artistPhoto = img
+            }
+        }
+    }
+
+    func refreshArtistPhoto() { if let t = track { loadArtistPhoto(for: t) } }
 
     func loadArtist() {
         guard webConnected, !demoMode else { return }

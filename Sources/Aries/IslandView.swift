@@ -44,6 +44,7 @@ struct IslandView: View {
     @ObservedObject var model: IslandModel
     @ObservedObject var music: MusicController
     @AppStorage(Prefs.musicGlow) private var musicGlow = true
+    @AppStorage(Prefs.artistBackground) private var artistBackground = true
     @Namespace private var ns
 
     var body: some View {
@@ -54,7 +55,10 @@ struct IslandView: View {
         let k = model.isExpanded ? A11y.scale : 1
 
         ZStack(alignment: .top) {
-            IslandSurface(shape: shape, expanded: model.isExpanded, notchHeight: model.notchSize.height, accent: music.accent)
+            IslandSurface(shape: shape, expanded: model.isExpanded, notchHeight: model.notchSize.height, accent: music.accent,
+                          photo: artistBackground && model.isExpanded && model.tab == .music && music.track != nil
+                              ? (music.artistPhoto ?? music.artwork) : nil,
+                          photoFocus: music.artistPhoto != nil ? music.artistPhotoFocus : music.artworkFocus)
             content
                 .padding(.horizontal, model.ear)
                 .frame(width: size.width / k, height: size.height / k, alignment: .top)

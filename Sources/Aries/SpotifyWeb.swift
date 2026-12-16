@@ -449,6 +449,12 @@ final class SpotifyWeb: ObservableObject {
         return (pick?["url"] as? String).flatMap(URL.init(string:))
     }
 
+    /// Just the artist's photo (one request), for the music background.
+    func artistPhotoURL(_ id: String) async -> URL? {
+        guard let a = await json("/artists/\(id)") as? [String: Any] else { return nil }
+        return Self.bestImage(a["images"])
+    }
+
     func artist(_ id: String) async -> ArtistInfo? {
         guard let a = await json("/artists/\(id)") as? [String: Any], let name = a["name"] as? String else { return nil }
         // Spotify closed "top tracks" and the old follow endpoints to apps in development mode (2026),

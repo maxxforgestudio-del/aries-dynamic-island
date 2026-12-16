@@ -12,6 +12,7 @@ enum Prefs {
     static let showVisualizer = "showVisualizer"
     static let showLyricLine = "showLyricLine"
     static let artworkAccent = "artworkAccent"
+    static let artistBackground = "artistBackground"
     static let pausedLinger = "pausedLinger"            // seconds the compact player stays after pause
 
     static let showMic = "showMic"
@@ -99,6 +100,7 @@ enum Prefs {
             showVisualizer: true,
             showLyricLine: true,
             artworkAccent: true,
+            artistBackground: true,
             pausedLinger: 20.0,
             showMic: true,
             showCamera: true,

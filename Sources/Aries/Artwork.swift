@@ -1,6 +1,7 @@
 import AppKit
 import SwiftUI
 import CoreImage
+import Vision
 
 enum ArtworkLoader {
     static func load(url: URL) async -> NSImage? {
@@ -26,6 +27,38 @@ enum ArtworkLoader {
 
 extension NSImage {
     var cgImageValue: CGImage? { cgImage(forProposedRect: nil, context: nil, hints: nil) }
+
+    /// True for a plain colour square, which some artists use as their profile picture.
+    var isNearlyFlat: Bool {
+        guard let cg = cgImageValue else { return true }
+        let n = 16
+        var px = [UInt8](repeating: 0, count: n * n * 4)
+        guard let ctx = CGContext(data: &px, width: n, height: n, bitsPerComponent: 8, bytesPerRow: n * 4,
+                                  space: CGColorSpaceCreateDeviceRGB(),
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+        ctx.interpolationQuality = .medium
+        ctx.draw(cg, in: CGRect(x: 0, y: 0, width: n, height: n))
+        // Average distance from the mean, per channel.
+        let spread = (0..<3).map { c -> Double in
+            let v = (0..<(n * n)).map { Double(px[$0 * 4 + c]) }
+            let mean = v.reduce(0, +) / Double(v.count)
+            return v.reduce(0) { $0 + abs($1 - mean) } / Double(v.count)
+        }.max() ?? 0
+        return spread < 6
+    }
+
+    /// How far down the picture the interesting part is (0 top … 1 bottom): the biggest face,
+    /// or else whatever stands out most. Worked out on this Mac; nothing is sent anywhere.
+    func focusY() -> CGFloat {
+        guard let cg = cgImageValue else { return 0.4 }
+        let faces = VNDetectFaceRectanglesRequest(), salient = VNGenerateAttentionBasedSaliencyImageRequest()
+        let handler = VNImageRequestHandler(cgImage: cg, options: [:])
+        try? handler.perform([faces])
+        if let f = faces.results?.max(by: { $0.boundingBox.width < $1.boundingBox.width }) { return 1 - f.boundingBox.midY }
+        try? handler.perform([salient])
+        if let o = salient.results?.first?.salientObjects?.first { return 1 - o.boundingBox.midY }
+        return 0.4
+    }
 
     /// A vivid colour pulled from the artwork (favours saturated, bright pixels).
     func accentColor() -> NSColor {
