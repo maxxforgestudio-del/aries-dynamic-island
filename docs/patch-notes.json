@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06.2",
+  "updated": "2026-12-15",
   "schedule": "New patch notes are posted every 1–2 weeks.",
   "supportURL": "https://www.maxxforgestudio.com/help?app=aries",
   "knownIssues": [
@@ -8,6 +8,29 @@
     "Connecting a Spotify account still needs a free Spotify developer app (Settings › Music Connections walks you through it)."
   ],
   "entries": [
+    {
+      "version": "2.1.0",
+      "date": "2026-12-15",
+      "title": "Artist backgrounds & Aries Code",
+      "items": [
+        {
+          "type": "new",
+          "text": "The music player's background is now the artist's photo, centered on their face. No photo or no Spotify account? It uses the album cover."
+        },
+        {
+          "type": "new",
+          "text": "Aries Code connects to the island: see your lesson, focus time, downloads and finished builds, and click one to go back to it."
+        },
+        {
+          "type": "new",
+          "text": "Turn the artist photo on or off in Settings › Island."
+        },
+        {
+          "type": "security",
+          "text": "Aries Code shows nothing in the island until you press Allow. You can turn it off any time in Settings › Popups & Indicators."
+        }
+      ]
+    },
     {
       "version": "2.0.3",
       "date": "2026-12-06",
@@ -137,6 +160,6 @@
       ]
     }
   ],
-  "minimumVersion": "2.0.3",
+  "minimumVersion": "2.1.0",
   "unsupportedMessage": "This version of Aries is no longer supported. Only the newest version gets bug fixes and security updates. Click Update Now — it takes a few seconds and keeps all your settings."
 }

@@ -207,6 +207,8 @@ struct WhatsNewView: View {
     @ViewState private var shown = false
 
     static let items: [(String, Color, String, String)] = [
+        ("person.crop.square.fill", .pink, "Artist backgrounds", "The music player now shows the artist's photo behind your song, or the album cover when there isn't one."),
+        ("chevron.left.forwardslash.chevron.right", .cyan, "Aries Code in the island", "See your lesson, focus time, downloads and finished builds. Only after you press Allow."),
         ("drop.fill", .cyan, "Aquatic & Crystal glass", "A see-through glass island, popups and Settings, like Apple's Liquid Glass."),
         ("opticaldisc.fill", .pink, "Lyrics, reimagined", "Three full-screen styles: Apple Music–style Lyrics, a spinning Vinyl record, and Karaoke."),
         ("music.mic", .purple, "Karaoke with a score", "Big two-line karaoke with a countdown before the vocals, plus Sing Along scoring from your mic."),
@@ -214,7 +216,6 @@ struct WhatsNewView: View {
         ("waveform.badge.magnifyingglass", .green, "Lyrics that stay in sync", "Smarter timing keeps words right on the beat, and you can nudge any song with − / +."),
         ("sparkles.rectangle.stack.fill", .orange, "Living album art", "Artwork that gently moves while you listen, over a flowing background."),
         ("lock.fill", .indigo, "Lock Screen widgets", "See and control what's playing, plus weather, your next event and battery, while your Mac is locked."),
-        ("lock.rectangle.fill", .blue, "Lock Screen widgets", "Now Playing, weather, your next event and battery while your Mac is locked."),
         ("moon.fill", .indigo, "Focus modes", "The island shows when Do Not Disturb, Work, Sleep or any Focus turns on, just like iPhone."),
         ("square.grid.2x2.fill", .yellow, "New Tools tab", "Calculator and converter, Keep Awake, Color Picker, Screenshot, Dark Mode and a Coin Flip."),
         ("video.fill", .mint, "FaceTime & instant calls", "Rings the moment a call comes in, and knows FaceTime Audio, FaceTime Video and iPhone calls."),
