@@ -15,6 +15,8 @@ struct LiveActivity: Identifiable, Equatable, Hashable {
     var icon: String
     var color: Color
     var progress: Double?
+    /// Opens the thing this is about, when the card is clicked.
+    var link: URL? = nil
     var updated = Date()
 }
 
@@ -26,6 +28,7 @@ final class LiveActivityCenter: ObservableObject {
         if let i = activities.firstIndex(where: { $0.id == a.id }) { activities[i] = a } else { activities.append(a) }
     }
     func end(_ id: String) { activities.removeAll { $0.id == id } }
+    func end(from prefix: String) { activities.removeAll { $0.id.hasPrefix(prefix) } }
     func endAll() { activities.removeAll() }
 
     static func color(_ name: String?) -> Color {
@@ -231,5 +234,8 @@ struct LiveActivityCard: View {
         }
         .padding(.horizontal, 10).padding(.vertical, 7)
         .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(.white.opacity(0.07)))
+        .contentShape(Rectangle())
+        .onTapGesture { if let u = activity.link { NSWorkspace.shared.open(u) } }
+        .help(activity.link == nil ? "" : "Open in Aries Code")
     }
 }

@@ -590,12 +590,24 @@ final class IslandModel: ObservableObject {
         let q = Dictionary((URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? [])
             .map { ($0.name, $0.value ?? "") }, uniquingKeysWith: { $1 })
         let action = ([url.host ?? ""] + url.pathComponents.filter { $0 != "/" }).joined(separator: "/")
+        if q["app"] == "aries-code" {
+            if action == "connect" {
+                AriesCodeLink.ask(reply: true) { [weak self] yes in
+                    if yes { self?.show(Toast(icon: "link", tint: .cyan, title: "Aries Code is connected", detail: "Allowed"), for: 3) }
+                }
+                return
+            }
+            // Connected before the island asked for itself: ask now. Until then, and after a no, nothing shows.
+            if AriesCodeLink.state.isEmpty { AriesCodeLink.ask(reply: false) }
+            guard AriesCodeLink.isOn, ["activity", "activity/end", "toast"].contains(action) else { return }
+        }
         switch action {
         case "activity", "activity/start", "activity/update":
             let id = q["id"] ?? q["title"] ?? UUID().uuidString
             live.upsert(LiveActivity(id: id, title: q["title"] ?? "Live Activity", subtitle: q["subtitle"] ?? "",
                                      icon: q["icon"] ?? "sparkles", color: LiveActivityCenter.color(q["color"]),
-                                     progress: q["progress"].flatMap(Double.init).map { min(1, max(0, $0)) }))
+                                     progress: q["progress"].flatMap(Double.init).map { min(1, max(0, $0)) },
+                                     link: AriesCodeLink.link(q["link"])))
         case "activity/end":
             if let id = q["id"] { live.end(id) } else { live.endAll() }
         case "toast":

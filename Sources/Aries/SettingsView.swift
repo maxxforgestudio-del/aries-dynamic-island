@@ -665,6 +665,7 @@ private struct PopupsPane: View {
     @AppStorage(Prefs.capsLockToast) private var capsLockToast = true
     @AppStorage(Prefs.lowPowerToast) private var lowPowerToast = true
     @AppStorage(Prefs.networkToast) private var networkToast = true
+    @AppStorage(AriesCodeLink.pref) private var ariesCode = ""
 
     var body: some View {
         Form {
@@ -696,6 +697,19 @@ private struct PopupsPane: View {
             } footer: {
                 Text("Watches your Downloads folder for files that are still downloading in Safari, Chrome, Arc, Edge, Brave or Firefox. macOS will ask to let Aries see the Downloads folder.")
                     .font(.caption).foregroundStyle(.secondary)
+            }
+            if AriesCodeLink.isInstalled || !ariesCode.isEmpty {
+                Section {
+                    Toggle(isOn: Binding(get: { ariesCode == "on" }, set: { on in
+                        ariesCode = on ? "on" : "off"
+                        if !on { AppDelegate.shared.model.live.end(from: "aries-code-") }
+                    })) { Label("Aries Code", systemImage: "chevron.left.forwardslash.chevron.right") }
+                } header: {
+                    Text("Connected apps")
+                } footer: {
+                    Text("Shows your lesson, focus time, downloads and finished builds. Click one to go back to it.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
             }
             Section("Indicators") {
                 Toggle(isOn: $showMic) { Label("Microphone in use", systemImage: "mic.fill") }
