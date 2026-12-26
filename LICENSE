@@ -1,0 +1,39 @@
+Aries Dynamic Island
+Copyright (c) 2026 Maxx Forge Studio. All rights reserved.
+
+This software, including its source code, design, artwork, names and logos
+("Aries", "Aries Dynamic Island", and the Maxx Forge Studio name and logo), is the
+proprietary property of Maxx Forge Studio.
+
+PERMITTED USE
+You may download the official compiled release of Aries Dynamic Island from
+Maxx Forge Studio's official channels and use it, free of charge, on Macs you own
+or control.
+
+NOT PERMITTED without prior written permission from Maxx Forge Studio:
+  - copying, modifying, translating or creating derivative works of the source
+    code or any part of the software;
+  - redistributing, selling, sublicensing, renting or publishing the software,
+    its source code, or modified versions of it;
+  - reverse engineering, decompiling or disassembling the software, except where
+    applicable law expressly permits it;
+  - removing or altering any copyright, trademark or ownership notices;
+  - using the Maxx Forge Studio or Aries names or logos for any other product;
+  - using the source code, design, text or artwork to train, fine-tune or
+    evaluate any artificial intelligence or machine-learning model, or adding it
+    to any dataset;
+  - using any automated tool, including AI coding assistants and agents, to copy,
+    port, translate, re-implement or "clean-room" re-create the software, its
+    features, its interface or its source code. Output made this way from this
+    repository is a derivative work and is covered by this license.
+
+Viewing this source code does not grant any license to use it.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL MAXX FORGE STUDIO BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+Versions of this software published before November 2026 (v1.0.0) were released
+under the MIT License; that grant applies only to those earlier versions.
+
+Contact: Maxx Forge Studio — https://github.com/maxxforgestudio-del
