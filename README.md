@@ -2,11 +2,11 @@
 
 <img src="docs/media/aries-intro.gif" width="640" alt="Aries Dynamic Island intro">
 
-# Aries Dynamic Island 2.0 “Aquatic”
+# Aries Dynamic Island 3.0 “Sentinel”
 
 **Your MacBook's notch, alive.** The iPhone's Dynamic Island, rebuilt for the Mac: music, karaoke lyrics, calls, Focus, widgets and tools, all living in your notch.
 
-[![Download Aries 2.0](https://img.shields.io/badge/Download-Aries%202.0%20Aquatic-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](../../releases/latest)
+[![Download Aries 3.0](https://img.shields.io/badge/Download-Aries%203.0%20Sentinel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](../../releases/latest)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-black?style=for-the-badge&logo=apple)
 ![Free](https://img.shields.io/badge/Price-Free-34C759?style=for-the-badge)
 
@@ -21,6 +21,27 @@ A Dynamic Island for macOS, built around Spotify, with synced Apple Music–styl
 </div>
 
 ---
+
+## 🛡️ New in 3.0 “Sentinel”
+
+| | |
+|---|---|
+| 👤 **Maxx Forge Studio account** | One free account for every Maxx Forge app: Sign in with Maxx Forge Studio (passkey or scan with your phone), use your password, or make one right in Aries. Your account picture and name show in Settings. |
+| 👆 **Touch ID locks** | Lock Notes, Clipboard history and Settings behind your fingerprint. The island drops down with a big iPhone-style fingerprint animation. |
+| 🕶️ **Privacy Screen** | One click on the eye in the open island (or ⌥⌘X) darkens your screen: Spotlight, Window or Dim. |
+| 🙂 **Face scan** | Optional webcam scan that greets you and can lock private tabs for strangers. Not Face ID, and it says so. |
+| 🛡️ **Aries Security & Shield** | One page for your protections, plus bot protection for aries:// links. |
+| 📞 **Calls, rebuilt** | Instant, with the caller's photo and name from Contacts, in a cleaner design. |
+| 🔎 **Search from the island** | ⌥⌘Space: apps, files, contacts and clipboard history. |
+| 📡 **AirDrop in the island** | Received files pop out of the notch and land on your Shelf. |
+| 💧 **Liquid animations** | A new bounce, AirPods popping out of their case, charging and battery moments. |
+| ✨ **Aries AI Ultra in the island** | Live chat with a glowing orb and live captions, answers, read aloud, dictation, browsing and downloads with their buttons, plus **Ask Aries** on the Home tab. |
+| 🧠 **Aries AI Ultra on your Mac** | The island's own private AI. Download it once (1.11 GB) and Ask Aries answers right on your Mac, even offline, with no other app needed. |
+| 🎙️ **Live actions for other apps** | See which app is using your mic and for how long, and the video playing in your browser on YouTube, Netflix, Twitch and more. |
+| 👆 **Swipe between live actions** | Two fingers on the closed island switch between everything that's going on, with little page dots. |
+| 🎆 **Holiday greetings** | Happy Holidays, Merry Christmas, and a countdown with fireworks at midnight on New Year's. |
+| 🖼️ **Aries Canvas** | The full-screen player brings your cover art to life, with shuffle, repeat and background vocals on the right. |
+| 🎤 **Karaoke is a game** | Every word scored, combos, Hype Mode, a pitch trail, three difficulties and a results card with your best score. |
 
 ## 🆕 New in 2.1
 
@@ -179,15 +200,19 @@ Notes:
 
 ## Privacy & permissions
 
-Aries has no accounts, analytics or servers of its own. Everything stays on your Mac, except these direct requests:
+Aries needs a free **Maxx Forge Studio account** (the same account works in every Maxx Forge app). Make it in Aries or sign in with **Sign in with Maxx Forge Studio** (a passkey, or scan with your phone). The account keeps your email, your name, a picture if you add one, your passkeys and your password in scrambled form. If you turn on the optional encrypted account, it also keeps your locked key, which only your passphrase opens; the passphrase never leaves your device. Aries itself saves nothing private in your account. Your birth month and year only check that you're 13 or older and aren't kept. Change your picture, name, password, passkeys or encryption, or delete your account, at [accounts.maxxforgestudio.com](https://accounts.maxxforgestudio.com). Read the [Privacy Policy](https://www.maxxforgestudio.com/privacy.html) and [Terms](https://www.maxxforgestudio.com/terms.html).
+
+Aries has no ads or analytics. Besides your account, it only makes these direct requests:
 
 | Talks to | Why |
 |---|---|
+| Maxx Forge Studio account (Google Firebase, Cloudflare) | Signing in, the one-time email code at sign-up, passkey sign-in |
 | Spotify Web API | Phone playback, likes, queue, devices, search (only if you connect) |
 | [LRCLIB](https://lrclib.net) | Synced lyrics (song title + artist) |
 | iTunes Search API | Album art when a track has none |
 | [Open-Meteo](https://open-meteo.com) | Weather for the city you choose |
 | GitHub Releases | Checking for app updates (can be turned off) |
+| Hugging Face | Downloading Aries AI Ultra on your Mac, once, only if you press Download. Your questions never leave your Mac. |
 
 | Permission | Used for |
 |---|---|
@@ -213,4 +238,4 @@ Patch notes are posted every 1–2 weeks in Settings › Patch Notes and on the 
 
 ## License
 
-Aries Dynamic Island is free to use but **not open source**. © Maxx Forge Studio, all rights reserved; see [LICENSE](LICENSE). This repository holds only the downloads, patch notes and download page. Copying, porting or re-creating the app, its features or design (including with AI tools), and using any of it to train AI, are not permitted.
+Aries Dynamic Island is free to use but **not open source**. © Maxx Forge Studio, all rights reserved; see [LICENSE](LICENSE). Copying, porting or re-creating the code, features or design (including with AI tools), and using any of it to train AI, are not permitted.

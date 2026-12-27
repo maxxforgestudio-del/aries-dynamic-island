@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15.2",
+  "updated": "2026-12-26",
   "schedule": "New patch notes are posted every 1–2 weeks.",
   "supportURL": "https://www.maxxforgestudio.com/help?app=aries",
   "knownIssues": [
@@ -8,6 +8,101 @@
     "Connecting a Spotify account still needs a free Spotify developer app (Settings › Music Connections walks you through it)."
   ],
   "entries": [
+    {
+      "version": "3.0.0",
+      "date": "2026-12-26",
+      "title": "Sentinel",
+      "items": [
+        {
+          "type": "new",
+          "text": "Maxx Forge Studio account: Aries now needs a free Maxx Forge Studio account, the same one used in every Maxx Forge app. Sign in with Maxx Forge Studio (a passkey, or scan with your phone), use your password, or make an account right in Aries with a one-time email code. Your account picture and name show in Settings › Account. Manage it at accounts.maxxforgestudio.com."
+        },
+        {
+          "type": "security",
+          "text": "Updated Privacy Policy and Terms: Aries now has accounts. The account keeps your email, name, an optional picture, your passkeys and your scrambled password, plus your locked key if you turn on the encrypted account. Aries itself saves nothing private there. Still no ads and no analytics."
+        },
+        {
+          "type": "new",
+          "text": "Aries AI Ultra in the island: live chat with a glowing orb that listens, thinks and talks along with the voice, live captions, answers, read aloud, dictation, browsing and model downloads, each with its own buttons. When a website needs a robot check, the island gets your attention. Turn it on or off in Settings › Popups & Indicators › Connected apps."
+        },
+        {
+          "type": "new",
+          "text": "Aries AI Ultra on your Mac: the island now has its own private AI. Download it once in Settings › Aries AI Ultra (1.11 GB) and Ask Aries on the Home tab answers right on your Mac, even offline, without any other app. Your questions never leave your Mac."
+        },
+        {
+          "type": "new",
+          "text": "Live actions for other apps: see which app is using your microphone and for how long, like voice mode in an AI app, and the video playing in your browser on YouTube, Netflix, Twitch, Prime Video, Disney+, Hulu, Max, Apple TV+, Crunchyroll, Vimeo and Kick. Click one to go back to it."
+        },
+        {
+          "type": "new",
+          "text": "Swipe between live actions: with two or more going, swipe left or right with two fingers on the closed island to switch. Little dots show which one you're on, and anything new takes over, like on iPhone."
+        },
+        {
+          "type": "new",
+          "text": "Holiday greetings: Happy Holidays through the season and Merry Christmas on Christmas. On New Year's, the island counts down the last ten seconds of the year, then bursts into fireworks with Happy New Year. Try it with Preview New Year's in Settings › Island."
+        },
+        {
+          "type": "new",
+          "text": "Aries Wrapped is getting ready: from now on Aries quietly keeps a few yearly totals, like your top songs and artists, listening time, karaoke scores and focus time, for a year-end Wrapped. It stays in one file on your Mac and is never sent anywhere. Turn it off or erase it in Settings › Island."
+        },
+        {
+          "type": "new",
+          "text": "Aries Canvas: the full-screen player brings your cover art to life, with the subject lifted off the background, a slow camera move and soft light. Shuffle and repeat are right under the art, and background vocals sit on the right."
+        },
+        {
+          "type": "new",
+          "text": "Karaoke is a game now: every word is scored PERFECT, GREAT or MISS, with combos, a Hype Mode, a live pitch trail, three difficulties, a room check so your speakers don't count as singing, and a results card with your grade and best score."
+        },
+        {
+          "type": "new",
+          "text": "Touch ID locks: lock Notes, Clipboard history and Settings behind your fingerprint. When Aries needs it, the island drops down into a big iPhone-style panel with an animated fingerprint and a checkmark."
+        },
+        {
+          "type": "new",
+          "text": "Privacy Screen: one click on the eye in the open island (or ⌥⌘X) darkens your screen so people nearby can't read it. Choose Spotlight, Window or Dim in Settings › Aries Security."
+        },
+        {
+          "type": "new",
+          "text": "Face scan: an optional webcam scan with its own big Face ID-style animation that greets you when you unlock and can lock your private tabs when it sees someone else. It is not Face ID and can be fooled, and setup says so clearly."
+        },
+        {
+          "type": "new",
+          "text": "Aries Security: one page for Touch ID locks, Face scan, Aries Shield and your privacy settings."
+        },
+        {
+          "type": "security",
+          "text": "Aries Shield: bot protection that blocks floods of aries:// links from web pages and scripts, and keeps link text short and plain so nothing can pose as a system alert."
+        },
+        {
+          "type": "new",
+          "text": "Search from the island (⌥⌘Space): apps, files, contacts and your clipboard history."
+        },
+        {
+          "type": "new",
+          "text": "AirDrop in the island: files you receive pop out of the notch and land on your Shelf."
+        },
+        {
+          "type": "improved",
+          "text": "Calls rebuilt: they show up instantly, with the caller's photo and name from your Contacts, in a cleaner design with round Accept and Decline buttons."
+        },
+        {
+          "type": "improved",
+          "text": "New animations: a liquid bounce when the island opens or an alert arrives, AirPods popping out of their case, and new charging and low battery animations."
+        },
+        {
+          "type": "fixed",
+          "text": "Calls no longer slow your Mac down when you have lots of desktop widgets, and Hang Up now ends iPhone calls."
+        },
+        {
+          "type": "fixed",
+          "text": "Ask Aries no longer says it didn't answer when you stop it or ask something new, and the island's links can't remove or fake its own live actions."
+        },
+        {
+          "type": "fixed",
+          "text": "Erase All now also signs you out and erases your Wrapped totals, and a short hiccup on the account servers no longer signs you out."
+        }
+      ]
+    },
     {
       "version": "2.1.1",
       "date": "2026-12-15",
