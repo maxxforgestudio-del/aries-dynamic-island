@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "schedule": "New patch notes are posted every 1–2 weeks.",
   "supportURL": "https://www.maxxforgestudio.com/help?app=aries",
   "knownIssues": [
@@ -8,6 +8,45 @@
     "Connecting a Spotify account still needs a free Spotify developer app (Settings › Music Connections walks you through it)."
   ],
   "entries": [
+    {
+      "version": "3.1.0",
+      "date": "2026-12-27",
+      "title": "Encore",
+      "items": [
+        {
+          "type": "new",
+          "text": "Wallpaper: a new full-screen style (press 4 in the full-screen player). The song's cover art fills your whole screen and slowly moves, with a glow in its colors around the edge, a small player that fades away when you're still, and the words lighting up in white."
+        },
+        {
+          "type": "new",
+          "text": "Lyrics on your Lock Screen: while a song with synced lyrics plays, its words light up big on the Lock Screen as they're sung, in the colors of the cover art, with a slim player underneath. Turn it on or off in Settings › Lock Screen."
+        },
+        {
+          "type": "new",
+          "text": "Screen glow: a soft light in the colors of the song's artwork glows around the edge of your screen while music plays. It's on for the Lock Screen, and you can turn it on for your desktop in Settings › Lock Screen. It never covers anything you click."
+        },
+        {
+          "type": "new",
+          "text": "Aries AI Music for karaoke: after every song, Your Coach gives you a tip from how you sang, and Made for You picks three songs to try next. Tap AI Music to see what a song means, or read its lyrics in nine languages. It all runs on your Mac with Aries AI Ultra."
+        },
+        {
+          "type": "new",
+          "text": "Word check: in karaoke, Aries listens for the right words using your Mac's own speech recognition and gives you a bonus for every word you sing right. It only runs on your Mac while you sing; nothing is recorded or sent anywhere. Turn it off in the karaoke menu."
+        },
+        {
+          "type": "new",
+          "text": "Your buddy: pick who lives in your notch. Aries the ram, Ember the fox, Miso the cat, Bun the bunny, Bao the panda or Pip the penguin, or make your own little person with their own skin, hair, eyes, glasses, hat and outfit. Tap for a new trick every time, double-tap to dance, and watch it wave, nap and dance to your music. Find it in Settings › Buddy."
+        },
+        {
+          "type": "new",
+          "text": "A new setup: a bigger, step-by-step welcome with What's New, choosing your buddy, music, permissions (with what's already allowed), personal touches and Aries AI Ultra."
+        },
+        {
+          "type": "improved",
+          "text": "A new launch trailer with an original score, Sentinel Rising, on the download page."
+        }
+      ]
+    },
     {
       "version": "3.0.0",
       "date": "2026-12-26",

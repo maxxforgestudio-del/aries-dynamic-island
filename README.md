@@ -22,6 +22,18 @@ A Dynamic Island for macOS, built around Spotify, with synced Apple Music–styl
 
 ---
 
+## 🎶 New in 3.1 “Encore”
+
+| | |
+|---|---|
+| 🖼️ **Wallpaper** | A new full-screen style: the song's cover art fills your whole screen and slowly moves, with a glow in its colors and the words in white. Press 4 in the full-screen player. |
+| 🔒 **Lyrics on your Lock Screen** | Words light up big on the Lock Screen as they're sung, in the colors of the cover art. |
+| 🌈 **Screen glow** | A soft light in the artwork's colors around the edge of your screen while music plays (Lock Screen, and optionally your desktop). |
+| 🎤 **Aries AI Music** | Karaoke gets a coach after every song, three songs made for you, and what a song means or its lyrics in nine languages, all on your Mac. |
+| ✅ **Word check** | Your Mac's own speech recognition hears whether you sang the right words, with a bonus for each. Nothing is recorded or sent. |
+| 🐾 **Your buddy** | Aries the ram, Ember the fox, Miso the cat, Bun the bunny, Bao the panda, Pip the penguin, or make your own person. A new trick on every tap, double-tap to dance. |
+| ✨ **A new setup** | A bigger, step-by-step welcome with your buddy, permissions and Aries AI Ultra. |
+
 ## 🛡️ New in 3.0 “Sentinel”
 
 | | |
@@ -122,7 +134,7 @@ A Dynamic Island for macOS, built around Spotify, with synced Apple Music–styl
 | | |
 |---|---|
 | **Home** | Clock, date, weather, your next calendar event with a **Join** button for Zoom/Meet/Teams, and open to-dos |
-| **Aries** 🐏 | A tiny ram on Home. Blinks, follows your cursor, bobs to your music, gets sleepy at night. Tap to boop. |
+| **Buddy** 🐾 | Your little friend on Home: a ram, fox, cat, bunny, panda, penguin, or a person you make. Blinks, follows your cursor, dances to your music, naps at night, and does a new trick every time you tap it. |
 | **Notes** | Quick notes and to-dos. Pin, check off, copy. ⌥⌘N from anywhere. |
 | **Shelf** | Drag files onto the notch, then drag them out later or AirDrop them. |
 | **Timer** | Presets or custom. Countdown ring in the notch, a chime and confetti when done. Can double as a music sleep timer. |
