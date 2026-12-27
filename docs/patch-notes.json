@@ -9,6 +9,37 @@
   ],
   "entries": [
     {
+      "version": "3.1.1",
+      "date": "2026-12-27",
+      "title": "Encore, in time",
+      "items": [
+        {
+          "type": "fixed",
+          "text": "Karaoke timing: your words are now scored by when you actually sang them. Aries allows for the delay of your mic, speakers and Bluetooth headphones, keeps listening until the last word of each line is done, and counts singing a line in one breath as on time. Long notes only need about a second of singing."
+        },
+        {
+          "type": "fixed",
+          "text": "Karaoke with your Mac's speakers: Aries now takes the song coming out of your speakers back out of the mic (like FaceTime does), so only your voice is scored. Before, it could miss every word. Switch it off with Cancel Speaker Sound in the karaoke menu."
+        },
+        {
+          "type": "fixed",
+          "text": "Word check: words are matched to the line you sang them in, even when speech recognition runs a few seconds behind."
+        },
+        {
+          "type": "improved",
+          "text": "Lyrics everywhere now line up with what you hear when you use Bluetooth headphones or speakers."
+        },
+        {
+          "type": "new",
+          "text": "Wallpaper on your Lock Screen: while music plays, the song's cover art fills the Lock Screen with a big clock, the words being sung and a player. It fades away at the bottom so your picture and password always show, and steps back when you move the mouse. Turn it on or off in Settings › Lock Screen."
+        },
+        {
+          "type": "fixed",
+          "text": "Your buddy: the face of a buddy you make yourself is solid again."
+        }
+      ]
+    },
+    {
       "version": "3.1.0",
       "date": "2026-12-27",
       "title": "Encore",

@@ -6,7 +6,7 @@
 
 **Your MacBook's notch, alive.** The iPhone's Dynamic Island, rebuilt for the Mac: music, karaoke lyrics, calls, Focus, widgets and tools, all living in your notch.
 
-[![Download Aries 3.0](https://img.shields.io/badge/Download-Aries%203.0%20Sentinel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](../../releases/latest)
+[![Download Aries 3.1](https://img.shields.io/badge/Download-Aries%203.1%20Encore-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](../../releases/latest)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-black?style=for-the-badge&logo=apple)
 ![Free](https://img.shields.io/badge/Price-Free-34C759?style=for-the-badge)
 
