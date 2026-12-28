@@ -363,6 +363,6 @@
       ]
     }
   ],
-  "minimumVersion": "2.1.1",
+  "minimumVersion": "3.2.0",
   "unsupportedMessage": "This version of Aries is no longer supported. Only the newest version gets bug fixes and security updates. Click Update Now — it takes a few seconds and keeps all your settings."
 }
