@@ -6,7 +6,7 @@
 
 **Your MacBook's notch, alive.** The iPhone's Dynamic Island, rebuilt for the Mac: music, karaoke lyrics, calls, Focus, widgets and tools, all living in your notch.
 
-[![Download Aries 3.1](https://img.shields.io/badge/Download-Aries%203.1%20Encore-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](../../releases/latest)
+[![Download Aries 3.2](https://img.shields.io/badge/Download-Aries%203.2%20Duet-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](../../releases/latest)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-black?style=for-the-badge&logo=apple)
 ![Free](https://img.shields.io/badge/Price-Free-34C759?style=for-the-badge)
 
@@ -21,6 +21,13 @@ A Dynamic Island for macOS, built around Spotify, with synced Apple Music–styl
 </div>
 
 ---
+
+## 🎧 New in 3.2 “Duet”
+
+| | |
+|---|---|
+| 🎵 **Aries Music in your notch** | Maxx Forge Studio's own music app plays right in the island, like Spotify and Apple Music: cover art, live lyrics, controls, karaoke and both Wallpapers. Works with the next Aries Music update. |
+| 🔒 **Wallpaper on your Lock Screen** | While music plays, the cover art fills the Lock Screen with a big clock, the lyrics and a player (3.1.1). |
 
 ## 🎶 New in 3.1 “Encore”
 

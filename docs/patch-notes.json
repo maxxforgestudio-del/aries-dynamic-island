@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "schedule": "New patch notes are posted every 1–2 weeks.",
   "supportURL": "https://www.maxxforgestudio.com/help?app=aries",
   "knownIssues": [
@@ -8,6 +8,25 @@
     "Connecting a Spotify account still needs a free Spotify developer app (Settings › Music Connections walks you through it)."
   ],
   "entries": [
+    {
+      "version": "3.2.0",
+      "date": "2026-12-28",
+      "title": "Duet",
+      "items": [
+        {
+          "type": "new",
+          "text": "Aries Music in your notch: Maxx Forge Studio's own music app now plays right in the island, just like Spotify and Apple Music. See the song, cover art and live lyrics; play, pause, skip, seek, like, shuffle and change the volume from the notch; sing karaoke; and see it fill your screen and Lock Screen with Wallpaper. It works with the next Aries Music update."
+        },
+        {
+          "type": "new",
+          "text": "Choose Aries Music as your preferred player in Settings › Music. When Aries Music is playing, the island picks it on its own."
+        },
+        {
+          "type": "improved",
+          "text": "The Open Player button in the notch now opens Aries Music too."
+        }
+      ]
+    },
     {
       "version": "3.1.1",
       "date": "2026-12-27",
